@@ -2,6 +2,7 @@ import { WaitlistForm } from "@/components/waitlist-form";
 import {
   advantages,
   brand,
+  bookingHighlights,
   faqItems,
   heroHighlights,
   idealFor,
@@ -12,8 +13,12 @@ import { getWaitlistCount } from "@/lib/waitlist-repository";
 
 export const dynamic = "force-dynamic";
 
-export default function Home() {
-  const waitlistCount = getWaitlistCount();
+export default async function Home() {
+  const waitlistCount = await getWaitlistCount();
+  const bookingUrl =
+    process.env.NEXT_PUBLIC_BOOKING_URL ??
+    process.env.OUTREACH_BOOKING_LINK ??
+    "https://cal.com/relayops/intro";
   const pipelineMessage =
     waitlistCount > 0
       ? `${waitlistCount} teams have already joined the waitlist.`
@@ -66,10 +71,12 @@ export default function Home() {
 
           <div className="flex flex-wrap gap-3">
             <a
-              href="#waitlist"
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-[color:var(--accent)] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
             >
-              {brand.secondaryCta}
+              {brand.primaryCta}
             </a>
             <a
               href="#process"
@@ -143,6 +150,52 @@ export default function Home() {
               </p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="grid gap-8 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <div className="rounded-[2rem] border border-[color:var(--border)] bg-[color:var(--foreground)] px-6 py-10 text-white sm:px-8 lg:px-10">
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/60">
+            Book A Demo
+          </p>
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+            Book a workflow teardown before committing to a bigger build.
+          </h2>
+          <p className="mt-4 text-base leading-7 text-white/72">
+            This section is scheduler-friendly by design. Plug in Calendly, Cal.com, or your preferred booking link through `NEXT_PUBLIC_BOOKING_URL` and the CTA is live.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[color:var(--foreground)] transition hover:opacity-90"
+            >
+              {brand.primaryCta}
+            </a>
+            <a
+              href="#waitlist"
+              className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/8"
+            >
+              Prefer email first? Join the waitlist
+            </a>
+          </div>
+        </div>
+
+        <div className="rounded-[2rem] border border-[color:var(--border)] bg-[color:var(--surface)] p-6 shadow-[0_20px_60px_rgba(23,33,39,0.05)] sm:p-8">
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--muted)]">
+            What happens on the call
+          </p>
+          <div className="mt-6 grid gap-4">
+            {bookingHighlights.map((item) => (
+              <div
+                key={item}
+                className="rounded-[1.5rem] border border-[color:var(--border)] bg-white/80 px-5 py-5 text-sm leading-7 text-[color:var(--foreground)]"
+              >
+                {item}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

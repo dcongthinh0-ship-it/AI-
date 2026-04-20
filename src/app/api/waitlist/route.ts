@@ -11,7 +11,7 @@ export const runtime = "nodejs";
 
 export async function GET() {
   return NextResponse.json({
-    count: getWaitlistCount(),
+    count: await getWaitlistCount(),
   });
 }
 
@@ -41,8 +41,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    const record = createWaitlistEntry(validation.data);
-    const count = getWaitlistCount();
+    const record = await createWaitlistEntry(validation.data);
+    const count = await getWaitlistCount();
 
     return NextResponse.json(
       {

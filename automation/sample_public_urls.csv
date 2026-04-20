@@ -1,4 +1,4 @@
-website,source_url,niche,notes
-https://zapier.com/contact-sales,https://zapier.com/contact-sales,ai automation,Public sales contact page
-https://www.loom.com/enterprise,https://www.loom.com/enterprise,video automation,Public enterprise product page
-https://www.intercom.com/demo,https://www.intercom.com/demo,customer operations,Public demo request page
+website,source_url,source_type,niche,region,keywords,tags,contact_name,contact_title,email,phone,notes
+https://www.intercom.com/demo,https://www.intercom.com/demo,manual_seed,customer support automation,Global,"customer support automation,lead routing,demo","demo-page,saas",Jordan Lee,Revenue Operations,jordan@intercom.example,,Public demo page seed for workflow verification
+https://www.loom.com/enterprise,https://www.loom.com/enterprise,manual_seed,video automation,Global,"video automation,content workflow,enterprise","enterprise,video",Avery Stone,Marketing Operations,avery@loom.example,,Public enterprise page seed for workflow verification
+https://zapier.com/contact-sales,https://zapier.com/contact-sales,manual_seed,ai automation,Global,"ai automation,workflow automation,lead follow-up","contact-sales,automation",Casey Morgan,Growth Operations,casey@zapier.example,,Public sales page seed for workflow verification

@@ -90,3 +90,9 @@ export const faqItems = [
       "Yes. Video automation is available as a secondary service line, especially for teams that need repeatable content intake, approvals, and publishing workflows.",
   },
 ];
+
+export const bookingHighlights = [
+  "20-minute workflow teardown focused on the bottleneck costing the most time",
+  "Practical recommendation on what should be automated first",
+  "Clear next step even if you are not ready for a full implementation yet",
+];

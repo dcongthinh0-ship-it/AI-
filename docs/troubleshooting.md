@@ -8,15 +8,23 @@
 
 ## Waitlist form fails
 
-- Check `WAITLIST_DB_PATH` if you changed the default
-- Confirm the process can write to the `data/` directory
+- Check `WAITLIST_STORAGE_DRIVER`
+- If using PostgreSQL, confirm `DATABASE_URL` is valid
+- If using SQLite, confirm the process can write to the `data/` directory
 - Inspect `/api/health` for the current application state
+
+## Internal page returns 401 or 503
+
+- `401` means the browser did not send valid Basic Auth credentials
+- `503` means `ADMIN_USERNAME` or `ADMIN_PASSWORD` is missing
+- Test with `curl -u <user>:<pass> http://localhost:3000/internal`
 
 ## Python scripts fail
 
 - Confirm `.venv` exists and `./.venv/bin/pip install -r requirements.txt` has completed
 - Check `automation/logs/` for the latest stack trace
 - Leave `SEND_ENABLED=false` during testing so preview generation still works without credentials
+- On older macOS Python builds, `urllib3` may warn about LibreSSL. The scripts can still run, but upgrading the local Python runtime is cleaner long term.
 
 ## Docker build fails
 

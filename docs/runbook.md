@@ -1,44 +1,136 @@
 # RelayOps Runbook
 
-## Recommended operating rhythm
+## 1. Deploy It
 
-### Daily
+Railway is the primary deployment target.
 
-1. Review new waitlist submissions from the site
-2. Run lead collection for one niche and geography
-3. Clean or annotate leads before any outreach
-4. Generate outreach previews
-5. Human-review the copy and recipients
+1. Push the repository to GitHub
+2. Create a Railway project from the repo
+3. Add a Railway PostgreSQL service
+4. Set:
+   - `WAITLIST_STORAGE_DRIVER=postgres`
+   - `DATABASE_SSL_MODE=require`
+   - `NEXT_PUBLIC_SITE_URL`
+   - `NEXT_PUBLIC_BOOKING_URL`
+   - `ADMIN_USERNAME`
+   - `ADMIN_PASSWORD`
+5. Deploy and verify:
+   - `/api/health`
+   - homepage booking CTA
+   - waitlist submission
+   - `/internal`
 
-### Weekly
+## 2. Collect Leads
 
-1. Review which service angle converted better: AI automation or video automation
-2. Update landing page messaging from real objections
-3. Refresh scripts and template hooks using live responses
-
-## Suggested workflow order
-
-1. Collect leads
-2. Clean leads
-3. Generate outreach previews
-4. Human review
-5. Enable sending only for the approved batch
-6. Record outcomes and iterate
-
-## Commands
+Use the prospecting script with a niche, region, and keywords:
 
 ```bash
-npm run dev
-npm run build
-./.venv/bin/python automation/leads_collector.py --source-file automation/sample_public_urls.csv --output automation/output/leads.csv
-./.venv/bin/python automation/outreach_sender.py --leads-file automation/output/leads.csv --template-file sales_scripts/ai-automation-email-short.md --channel email
+./.venv/bin/python automation/leads_collector.py \
+  --source-file automation/sample_public_urls.csv \
+  --output automation/output/prospects.csv \
+  --niche "ai automation" \
+  --region "Singapore" \
+  --keywords "ai automation,lead routing,workflow automation" \
+  --min-score 40
 ```
 
-## Suggested cron schedule
+If you have SerpAPI configured, you can also seed discovery with:
+
+```bash
+./.venv/bin/python automation/leads_collector.py \
+  --keyword "ai automation agency" \
+  --location "Singapore" \
+  --output automation/output/prospects.csv
+```
+
+## 3. Review Leads
+
+Open `automation/output/prospects.csv` and review:
+
+- `lead_score`
+- `lead_tier`
+- `tags`
+- `score_reason`
+- `status`
+- `notes`
+
+The fastest workflow is:
+
+1. keep `priority_review` and `review`
+2. remove obvious poor fits
+3. update `status` to `approved` for records you actually want to contact
+
+## 4. Send Outreach
+
+Dry-run first:
+
+```bash
+./.venv/bin/python automation/outreach_sender.py \
+  --leads-file automation/output/prospects.csv \
+  --template-file sales_scripts/ai-automation-email-short.md \
+  --channel email \
+  --stage initial \
+  --campaign-id weekday-initial
+```
+
+That creates previews and a send report without sending anything.
+
+Real send:
+
+```bash
+SEND_ENABLED=true ./.venv/bin/python automation/outreach_sender.py \
+  --leads-file automation/output/prospects.csv \
+  --template-file sales_scripts/ai-automation-email-short.md \
+  --channel email \
+  --stage initial \
+  --campaign-id weekday-initial
+```
+
+Follow-up pass:
+
+```bash
+./.venv/bin/python automation/outreach_sender.py \
+  --leads-file automation/output/prospects.csv \
+  --template-file sales_scripts/ai-automation-email-followup.md \
+  --channel email \
+  --stage followup \
+  --campaign-id weekday-followup
+```
+
+## 5. Monitor Replies
+
+Reply monitoring is intentionally simple:
+
+1. use your real sender inbox or SendGrid activity
+2. review replies manually
+3. update lead rows or a CRM with statuses like `replied`, `won`, or `archived`
+4. use the send report’s `campaign_id` and `next_follow_up_at` fields to track what needs a second touch
+
+## 6. Book Calls
+
+The site booking CTA uses `NEXT_PUBLIC_BOOKING_URL`.
+
+Operator workflow:
+
+1. set the real Calendly or Cal.com link in production
+2. include the same scheduling link in outreach templates through `OUTREACH_BOOKING_LINK`
+3. when a prospect replies positively, send the booking link or point them to the homepage CTA
+
+## Daily Rhythm
+
+1. Review new waitlist requests in `/internal`
+2. Export the CSV if you want to hand it off
+3. Run one prospecting batch
+4. Review and approve leads
+5. Generate outreach previews
+6. Send only the approved batch
+7. Track replies and schedule follow-ups
+
+## Suggested Cron Jobs
+
+Keep `SEND_ENABLED=false` for automated preview jobs.
 
 ```cron
-0 9 * * 1-5 cd /Users/alan/ai思想技能大爆炸 && ./.venv/bin/python automation/leads_collector.py --keyword "ai automation agency" --location "Singapore" --output automation/output/leads.csv >> automation/logs/cron.log 2>&1
-0 10 * * 1-5 cd /Users/alan/ai思想技能大爆炸 && ./.venv/bin/python automation/outreach_sender.py --leads-file automation/output/leads.csv --template-file sales_scripts/ai-automation-email-short.md --channel email >> automation/logs/cron.log 2>&1
+0 9 * * 1-5 cd /Users/alan/ai思想技能大爆炸 && ./.venv/bin/python automation/leads_collector.py --keyword "ai automation agency" --location "Singapore" --output automation/output/prospects.csv >> automation/logs/cron.log 2>&1
+0 10 * * 1-5 cd /Users/alan/ai思想技能大爆炸 && ./.venv/bin/python automation/outreach_sender.py --leads-file automation/output/prospects.csv --template-file sales_scripts/ai-automation-email-short.md --channel email --stage initial --campaign-id cron-preview >> automation/logs/cron.log 2>&1
 ```
-
-Keep `SEND_ENABLED=false` for scheduled preview jobs until you are ready for live sending and have reviewed the batch manually.

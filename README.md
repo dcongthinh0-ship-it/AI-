@@ -1,6 +1,12 @@
 # RelayOps
 
-RelayOps is a cold-start B2B service site for AI automation and workflow implementation. The repository includes a production-minded landing page, a working waitlist system backed by SQLite, deployment assets, lead generation utilities, and safe-by-default outreach tooling.
+RelayOps is a cold-start B2B service site for AI automation and workflow implementation. The repository now includes:
+
+- a production-ready landing page with booking and waitlist CTAs
+- a waitlist system that runs on PostgreSQL in production and SQLite locally
+- a protected internal dashboard with CSV export
+- a reusable prospecting workflow with deduplication, scoring, tags, and notes
+- a dry-run-first outreach pipeline for email and optional SMS
 
 ## Positioning
 
@@ -10,9 +16,10 @@ RelayOps launches as an AI automation service first because it is easier to sell
 
 - Frontend: Next.js App Router, TypeScript, Tailwind CSS
 - Backend: Next.js Route Handlers
-- Persistence: SQLite via Node built-in `node:sqlite`
+- Production persistence: PostgreSQL via `pg`
+- Local persistence: SQLite via Node built-in `node:sqlite`
 - Automation scripts: Python 3.9+ in a local `.venv`
-- Deployment: Docker multi-stage image, optimized for Railway first and Vercel later after migrating the waitlist to a hosted database
+- Deployment target: Railway with Docker + Railway PostgreSQL
 
 ## Project Structure
 
@@ -27,6 +34,8 @@ RelayOps launches as an AI automation service first because it is easier to sell
 |-- data/
 |-- docs/
 |   |-- plans/
+|   |-- production-env.md
+|   |-- railway-deployment.md
 |   |-- runbook.md
 |   `-- troubleshooting.md
 |-- sales_scripts/
@@ -44,8 +53,14 @@ RelayOps launches as an AI automation service first because it is easier to sell
 
 ## Local Setup
 
-1. Copy `.env.example` to `.env.local` for the Next.js app and to `.env` if you want the Python scripts to load the same values.
-2. Install Node dependencies locally:
+1. Copy `.env.example` to `.env.local` for Next.js and optionally `.env` for Python:
+
+   ```bash
+   cp .env.example .env.local
+   cp .env.example .env
+   ```
+
+2. Install Node dependencies:
 
    ```bash
    npm install
@@ -58,13 +73,93 @@ RelayOps launches as an AI automation service first because it is easier to sell
    ./.venv/bin/pip install -r requirements.txt
    ```
 
-4. Start the web app:
+4. Start the web app locally with SQLite:
 
    ```bash
    npm run dev
    ```
 
-5. Open [http://localhost:3000](http://localhost:3000).
+5. Or run a production-like local stack with Postgres:
+
+   ```bash
+   docker compose up --build
+   ```
+
+## Production Storage Strategy
+
+- Railway production: `WAITLIST_STORAGE_DRIVER=postgres`
+- Local development: `WAITLIST_STORAGE_DRIVER=sqlite`
+- Railway PostgreSQL injects `DATABASE_URL`
+- SQLite remains a local fallback at `./data/relayops.sqlite`
+
+The storage layer lives in [src/lib/waitlist-repository.ts](/Users/alan/ai思想技能大爆炸/src/lib/waitlist-repository.ts). The public route contract stays stable whether the store is PostgreSQL or SQLite.
+
+## Internal Operations
+
+- Internal dashboard: `/internal`
+- CSV export: `/api/internal/waitlist/export`
+- Access control: HTTP Basic Auth via `ADMIN_USERNAME` and `ADMIN_PASSWORD`
+
+## Prospecting Workflow
+
+Generate prospects from a configurable source file:
+
+```bash
+./.venv/bin/python automation/leads_collector.py \
+  --source-file automation/sample_public_urls.csv \
+  --output automation/output/prospects.csv \
+  --min-score 40
+```
+
+Useful options:
+
+- `--keywords "ai automation,lead routing"`
+- `--region "Singapore"`
+- `--niche "ai automation"`
+- `--existing-file automation/output/prospects.csv`
+- `--limit 20`
+
+Output fields now include:
+
+- `dedupe_key`
+- `tags`
+- `lead_score`
+- `lead_tier`
+- `score_reason`
+- `status`
+- `notes`
+
+## Outreach Workflow
+
+Initial dry-run campaign:
+
+```bash
+./.venv/bin/python automation/outreach_sender.py \
+  --leads-file automation/output/prospects.csv \
+  --template-file sales_scripts/ai-automation-email-short.md \
+  --channel email \
+  --stage initial \
+  --campaign-id prospecting-initial
+```
+
+Follow-up dry-run campaign:
+
+```bash
+./.venv/bin/python automation/outreach_sender.py \
+  --leads-file automation/output/prospects.csv \
+  --template-file sales_scripts/ai-automation-email-followup.md \
+  --channel email \
+  --stage followup \
+  --campaign-id prospecting-followup
+```
+
+Real sends only occur when:
+
+```bash
+SEND_ENABLED=true
+```
+
+Reports are written to `automation/output/send_report_<campaign>.csv`.
 
 ## Verification Commands
 
@@ -72,77 +167,54 @@ RelayOps launches as an AI automation service first because it is easier to sell
 npm run lint
 npm run typecheck
 npm run build
-python3 -m venv .venv
-./.venv/bin/pip install -r requirements.txt
-./.venv/bin/python automation/leads_collector.py --source-file automation/sample_public_urls.csv --output automation/output/leads.csv
-./.venv/bin/python automation/outreach_sender.py --leads-file automation/sample_leads.csv --template-file sales_scripts/ai-automation-email-short.md --channel email --limit 2
+./.venv/bin/python automation/leads_collector.py --source-file automation/sample_public_urls.csv --output automation/output/prospects.csv --min-score 40
+./.venv/bin/python automation/outreach_sender.py --leads-file automation/output/prospects.csv --template-file sales_scripts/ai-automation-email-short.md --channel email --stage initial --campaign-id prospecting-initial
 ```
 
-## Waitlist Storage
+## Railway Deployment
 
-- Default database path: `./data/relayops.sqlite`
-- The storage layer lives in `src/lib/waitlist-repository.ts`
-- To migrate later:
-  - keep the route handler contract unchanged
-  - replace the SQLite repository implementation with a Supabase or PostgreSQL adapter
-  - reuse the same exported validation and response helpers
+Primary docs:
+
+- [Production Environment Variables](/Users/alan/ai思想技能大爆炸/docs/production-env.md)
+- [Railway Deployment](/Users/alan/ai思想技能大爆炸/docs/railway-deployment.md)
+- [Runbook](/Users/alan/ai思想技能大爆炸/docs/runbook.md)
+
+Short version:
+
+1. Deploy the repo to Railway using the `Dockerfile`
+2. Add Railway PostgreSQL
+3. Set:
+   - `WAITLIST_STORAGE_DRIVER=postgres`
+   - `DATABASE_SSL_MODE=require`
+   - `ADMIN_USERNAME`
+   - `ADMIN_PASSWORD`
+   - `NEXT_PUBLIC_SITE_URL`
+   - `NEXT_PUBLIC_BOOKING_URL`
+4. Verify `/api/health`, submit the waitlist form, then open `/internal`
 
 ## Git Workflow
 
-Initialize and commit locally:
+Current remote flow:
 
 ```bash
-git init
 git add .
-git commit -m "Launch RelayOps MVP"
+git commit -m "Describe the change"
+git push origin main
 ```
 
-Set the remote and push when the repository URL is ready:
-
-```bash
-export GITHUB_REPO_URL="<REPLACE_WITH_GITHUB_REPO_URL>"
-git remote add origin "$GITHUB_REPO_URL"
-git branch -M main
-git push -u origin main
-```
-
-If you prefer token-based GitHub CLI auth:
+If you need CLI auth:
 
 ```bash
 export GITHUB_TOKEN="<REPLACE_WITH_GITHUB_TOKEN_IN_ENV>"
 printf '%s' "$GITHUB_TOKEN" | gh auth login --with-token
-git push -u origin main
 ```
-
-## Docker
-
-Build and run locally:
-
-```bash
-docker build -t relayops .
-docker run --rm -p 3000:3000 --env-file .env.example relayops
-```
-
-Or with Compose:
-
-```bash
-docker compose up --build
-```
-
-## Deployment Recommendation
-
-Railway is the best first deployment target for this MVP because it runs Docker cleanly, supports ARM-friendly build pipelines, and can keep SQLite on a persistent volume without forcing an immediate database migration. Vercel becomes a better fit after moving waitlist data to Supabase or PostgreSQL.
-
-## Sales Scripts And Outreach
-
-- Human-facing sales copy lives in `sales_scripts/`
-- Lead collection and outreach automation lives in `automation/`
-- Dry-run mode is the default; real sends only happen when `SEND_ENABLED=true`
 
 ## Missing Real Credentials For A Fully Live Setup
 
-- `GITHUB_REPO_URL`
-- `GITHUB_TOKEN` if you want non-interactive GitHub auth
+- `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_BOOKING_URL`
+- `ADMIN_USERNAME`
+- `ADMIN_PASSWORD`
 - SMTP or SendGrid credentials
 - Twilio credentials
-- `SERPAPI_KEY` for keyword-based lead discovery at scale
+- `SERPAPI_KEY` for keyword search discovery

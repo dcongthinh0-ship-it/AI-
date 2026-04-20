@@ -4,7 +4,7 @@ import csv
 import logging
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Iterable
 
@@ -72,6 +72,14 @@ def write_csv_rows(path: Path, rows: Iterable[dict[str, str]], fieldnames: list[
 def slugify(value: str) -> str:
     cleaned = re.sub(r"[^a-zA-Z0-9]+", "-", value.strip().lower())
     return cleaned.strip("-") or "item"
+
+
+def split_csv_field(value: str) -> list[str]:
+    return [item.strip() for item in value.split(",") if item.strip()]
+
+
+def add_days_iso(days: int) -> str:
+    return (datetime.now(timezone.utc) + timedelta(days=days)).replace(microsecond=0).isoformat()
 
 
 def env_bool(key: str, default: bool = False) -> bool:

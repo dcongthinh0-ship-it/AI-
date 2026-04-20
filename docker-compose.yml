@@ -8,6 +8,26 @@ services:
     env_file:
       - .env.example
     environment:
-      WAITLIST_DB_PATH: /app/data/relayops.sqlite
+      WAITLIST_STORAGE_DRIVER: postgres
+      DATABASE_URL: postgres://relayops:relayops@postgres:5432/relayops?sslmode=disable
+      DATABASE_SSL_MODE: disable
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: change-me
+      NEXT_PUBLIC_BOOKING_URL: https://cal.com/relayops/intro
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: relayops
+      POSTGRES_PASSWORD: relayops
+      POSTGRES_DB: relayops
+    ports:
+      - "5432:5432"
     volumes:
-      - ./data:/app/data
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
