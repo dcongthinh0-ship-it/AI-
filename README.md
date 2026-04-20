@@ -1,8 +1,8 @@
 # RelayOps
 
-RelayOps is a cold-start B2B service site for AI automation and workflow implementation. The repository now includes:
+RelayOps is now a product-first beta site for AI-assisted operator workflows. The repository now includes:
 
-- a production-ready landing page with booking and waitlist CTAs
+- a production-ready landing page with product-preview and waitlist CTAs
 - a waitlist system that runs on PostgreSQL in production and SQLite locally
 - a protected internal dashboard with CSV export
 - a reusable prospecting workflow with deduplication, scoring, tags, and notes
@@ -11,7 +11,7 @@ RelayOps is a cold-start B2B service site for AI automation and workflow impleme
 
 ## Positioning
 
-RelayOps launches as an AI automation service first because it is easier to sell on measurable business outcomes: faster follow-up, lower admin load, better lead handling, and smoother internal operations. Video automation remains available as a secondary offer and sales angle inside the project assets.
+RelayOps is no longer positioned as a public-facing service business. The current front-end is aimed at validating demand for a lightweight operator workspace focused on inbound requests, reply review, follow-up visibility, and simple internal queues.
 
 ## Stack
 

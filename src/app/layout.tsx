@@ -18,24 +18,24 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "RelayOps | AI Automation Systems For Service Teams",
+    default: "RelayOps | AI Operator Workspace Beta",
     template: "%s | RelayOps",
   },
   description:
-    "RelayOps builds practical AI automation systems for service businesses that want faster follow-up, cleaner operations, and less manual admin.",
+    "RelayOps is a product-first beta for teams that need cleaner lead intake, reply review, and operator follow-up without a heavy CRM.",
   openGraph: {
-    title: "RelayOps | AI Automation Systems For Service Teams",
+    title: "RelayOps | AI Operator Workspace Beta",
     description:
-      "Done-for-you automation systems for lead intake, follow-up, onboarding, and operator workflows.",
+      "A lightweight product beta for inbound lead review, operator queues, and follow-up visibility.",
     siteName: "RelayOps",
     type: "website",
     url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
-    title: "RelayOps | AI Automation Systems For Service Teams",
+    title: "RelayOps | AI Operator Workspace Beta",
     description:
-      "Lead handling, follow-up, and service operations automation for lean teams.",
+      "A product beta for lead handling, reply review, and operator follow-up.",
   },
 };
 

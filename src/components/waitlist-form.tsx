@@ -33,7 +33,8 @@ export function WaitlistForm() {
   const [fieldErrors, setFieldErrors] = useState<WaitlistFieldErrors>({});
   const [submissionState, setSubmissionState] = useState<SubmissionState>({
     tone: "neutral",
-    message: "Tell us the workflow you want to fix first. We will reply with a practical next step.",
+    message:
+      "Tell us the workflow problem you would want this product to solve first. We will use it to shape the beta queue.",
   });
   const [isPending, startTransition] = useTransition();
 
@@ -91,7 +92,7 @@ export function WaitlistForm() {
         tone: "success",
         message:
           result.message ??
-          `You're in. Current queue position: ${result.data?.position ?? "pending"}.`,
+          `You're in. Current beta queue position: ${result.data?.position ?? "pending"}.`,
       });
       startTransition(() => {
         router.refresh();
@@ -144,7 +145,7 @@ export function WaitlistForm() {
 
       <div className="space-y-2">
         <label className="text-sm font-medium text-[color:var(--foreground)]" htmlFor="email">
-          Work email
+          Email
         </label>
         <input
           id="email"
@@ -177,14 +178,14 @@ export function WaitlistForm() {
 
       <div className="space-y-2">
         <label className="text-sm font-medium text-[color:var(--foreground)]" htmlFor="useCase">
-          What workflow do you need help with?
+          What would you want RelayOps to handle first?
         </label>
         <textarea
           id="useCase"
           value={formState.useCase}
           onChange={(event) => updateField("useCase", event.target.value)}
           className="min-h-32 w-full rounded-2xl border border-[color:var(--border)] bg-white px-4 py-3 text-sm text-[color:var(--foreground)] outline-none transition focus:border-[color:var(--accent)] focus:ring-2 focus:ring-[color:var(--accent-soft)]"
-          placeholder="Example: inbound leads from forms and WhatsApp are not routed fast enough, and follow-up is inconsistent."
+          placeholder="Example: I want one place to review inbound leads, replies, and follow-up tasks without using a full CRM."
         />
         {fieldErrors.useCase ? (
           <p className="text-sm text-red-600">{fieldErrors.useCase}</p>
@@ -196,7 +197,7 @@ export function WaitlistForm() {
         disabled={isPending}
         className="flex w-full items-center justify-center rounded-full bg-[color:var(--foreground)] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {isPending ? "Saving request..." : "Join The Waitlist"}
+        {isPending ? "Saving request..." : "Join Beta Waitlist"}
       </button>
 
       <div className={`rounded-2xl border px-4 py-3 text-sm ${feedbackToneClass}`}>

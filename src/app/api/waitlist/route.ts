@@ -46,7 +46,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json(
       {
-        message: "Thanks. Your request is in the queue and we will follow up shortly.",
+        message: "Thanks. You are on the beta waitlist and we will share updates shortly.",
         data: {
           id: record.id,
           email: record.email,

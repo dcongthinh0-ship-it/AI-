@@ -3,7 +3,7 @@
 ## Web And Storage
 
 - `NEXT_PUBLIC_SITE_URL`: public base URL for metadata and sitemap generation
-- `NEXT_PUBLIC_BOOKING_URL`: public scheduling link for the booking CTA
+- `NEXT_PUBLIC_BOOKING_URL`: optional future scheduling link; the current public landing page routes users into the beta waitlist instead
 - `WAITLIST_STORAGE_DRIVER`: `postgres` in production, `sqlite` for local fallback
 - `DATABASE_URL`: PostgreSQL connection string used when `WAITLIST_STORAGE_DRIVER=postgres`
 - `DATABASE_SSL_MODE`: `require` on Railway, `disable` for local Postgres smoke tests

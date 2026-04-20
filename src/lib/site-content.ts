@@ -1,98 +1,98 @@
 export const brand = {
   name: "RelayOps",
-  headline: "AI automation systems for service businesses that need more output without more admin.",
+  headline: "An AI operator workspace for teams that want cleaner follow-up without more admin.",
   subheadline:
-    "We design and implement practical workflows for inbound leads, client onboarding, follow-up, and reporting so your team can move faster with less manual work.",
-  primaryCta: "Book An Intro",
-  secondaryCta: "Join The Waitlist",
+    "RelayOps is shifting from service delivery into a product-first beta focused on lead intake, operator queues, follow-up tracking, and practical internal automation.",
+  primaryCta: "Join Beta Waitlist",
+  secondaryCta: "Get Beta Access",
 };
 
 export const heroHighlights = [
-  "Lead response flows that stop warm prospects from going cold",
-  "Internal automations that remove repetitive admin from your week",
-  "Done-for-you implementation with clean handoff documentation",
+  "One place to track inbound demand, operator actions, and follow-up timing",
+  "Internal queues that make replies, leads, and next steps easier to review",
+  "A lightweight beta shaped by real workflow pain instead of feature bloat",
 ];
 
 export const serviceCards = [
   {
-    title: "AI Workflow Builds",
+    title: "Lead Capture Queue",
     description:
-      "Custom workflows across forms, email, CRM, spreadsheets, and team tools. We replace copy-paste operations with reliable, logged automations.",
+      "Bring inbound requests into a clean review flow so nothing important gets buried or forgotten.",
   },
   {
-    title: "Lead Intake And Follow-Up",
+    title: "Reply Review Layer",
     description:
-      "We wire your landing page, qualification logic, lead routing, reminders, and first-touch sequences so fewer leads get missed.",
+      "See who replied, what kind of reply it was, and what action should happen next without opening ten tabs.",
   },
   {
-    title: "Video Operations Add-On",
+    title: "Operator-Friendly Exports",
     description:
-      "For teams producing recurring content, we can add intake, asset handoff, clip routing, and publishing checklists as a second phase.",
+      "Keep CSV export and admin visibility simple so you can operate manually while the product is still early.",
   },
 ];
 
 export const advantages = [
   {
-    title: "Built for ROI",
-    body: "Every system starts from one measurable business bottleneck: slower response times, inconsistent follow-up, or overloaded operators.",
+    title: "Built around a real operator loop",
+    body: "The beta starts from the boring but valuable layer: capture demand, review signals, and decide the next action quickly.",
   },
   {
-    title: "Fast to launch",
-    body: "We favor proven tooling, lightweight infrastructure, and documented handoffs so your first automation goes live quickly.",
+    title: "Small enough to ship",
+    body: "RelayOps is intentionally lightweight so the first release can stay usable, testable, and fast to improve.",
   },
   {
-    title: "Operator friendly",
-    body: "You get human-readable runbooks, fallback paths, and a structure your team can maintain after the first deployment.",
+    title: "Beta shaped by demand",
+    body: "The waitlist is now product research. Early signups influence what gets prioritized next instead of disappearing into a generic inbox.",
   },
 ];
 
 export const idealFor = [
-  "Small and mid-sized service businesses juggling inbound leads",
-  "Agencies and consultants who need cleaner delivery operations",
-  "Local operators who lose time to manual follow-up and scheduling",
-  "Content teams that want automation before adding more headcount",
+  "Small B2B teams with messy inbound leads and too much manual follow-up",
+  "Operators who need one place to review requests, replies, and next actions",
+  "Founders testing demand before committing to a heavier CRM or automation stack",
+  "Teams that want to start simple, then connect more tooling later",
 ];
 
 export const processSteps = [
   {
-    title: "Audit the bottleneck",
-    body: "We map the one workflow that is costing you the most time or the most missed opportunities.",
+    title: "Join the beta queue",
+    body: "Tell us the workflow problem you would want this product to handle first.",
   },
   {
-    title: "Build the workflow",
-    body: "We implement the intake, rules, integrations, messaging, and reporting layer needed for a clean MVP.",
+    title: "Validate the repeated pattern",
+    body: "We look for repeated themes across signups so the product roadmap follows the most common operational pain.",
   },
   {
-    title: "Launch and refine",
-    body: "We test live, train the operator, and tighten the workflow based on real lead and team feedback.",
+    title: "Open beta access in waves",
+    body: "Early users get the first useful loop, then the product expands based on usage and operator feedback.",
   },
 ];
 
 export const faqItems = [
   {
-    question: "What do you automate first?",
+    question: "Is RelayOps still a service business?",
     answer:
-      "For most service businesses, the highest-leverage first project is lead intake plus follow-up. It improves revenue capture and reduces manual admin right away.",
+      "No. The public-facing offer has been switched off. RelayOps is now positioned as a product-in-progress with a beta waitlist.",
   },
   {
-    question: "Do you only work on AI projects?",
+    question: "What is the beta focused on first?",
     answer:
-      "No. We combine practical workflow automation with AI where it actually helps, such as drafting, routing, summarizing, or qualification support.",
+      "The first focus is the operator loop around inbound requests, review queues, follow-up visibility, and next-step coordination.",
   },
   {
     question: "Can this later move to a bigger stack?",
     answer:
-      "Yes. This MVP is intentionally structured so storage and integrations can move from lightweight local tooling to hosted services without changing the front-end contract.",
+      "Yes. The app still keeps a clean repository boundary so storage and integrations can move from lightweight local tooling to hosted services without changing the front-end contract.",
   },
   {
-    question: "Do you also support video automation?",
+    question: "What does joining the waitlist do now?",
     answer:
-      "Yes. Video automation is available as a secondary service line, especially for teams that need repeatable content intake, approvals, and publishing workflows.",
+      "It puts you into the beta queue, gives us product-direction signal, and helps prioritize who should get early access first.",
   },
 ];
 
 export const bookingHighlights = [
-  "20-minute workflow teardown focused on the bottleneck costing the most time",
-  "Practical recommendation on what should be automated first",
-  "Clear next step even if you are not ready for a full implementation yet",
+  "Early signups shape the first product priorities",
+  "You can describe your workflow problem in plain language",
+  "The current goal is beta access, not a sales call",
 ];
