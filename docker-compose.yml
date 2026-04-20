@@ -1,0 +1,13 @@
+services:
+  relayops:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.example
+    environment:
+      WAITLIST_DB_PATH: /app/data/relayops.sqlite
+    volumes:
+      - ./data:/app/data

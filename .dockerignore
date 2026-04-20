@@ -1,0 +1,11 @@
+.git
+.github
+.next
+.venv
+automation/output
+automation/logs
+data
+docs
+node_modules
+npm-debug.log*
+relayops-site
