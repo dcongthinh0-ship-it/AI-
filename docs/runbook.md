@@ -99,12 +99,23 @@ Follow-up pass:
 
 ## 5. Monitor Replies
 
-Reply monitoring is intentionally simple:
+Run the reply review script after exporting or compiling reply data:
 
-1. use your real sender inbox or SendGrid activity
-2. review replies manually
-3. update lead rows or a CRM with statuses like `replied`, `won`, or `archived`
-4. use the send report’s `campaign_id` and `next_follow_up_at` fields to track what needs a second touch
+```bash
+./.venv/bin/python automation/reply_tracker.py \
+  --replies-file automation/sample_replies.csv \
+  --send-report automation/output/send_report_weekday-initial.csv \
+  --output automation/output/reply_review.csv \
+  --followup-output automation/output/reply_followup_queue.csv
+```
+
+Operator workflow:
+
+1. export replies from your inbox or paste them into a CSV with the same columns as `automation/sample_replies.csv`
+2. run `reply_tracker.py`
+3. open `/internal`
+4. review the reply review section and export the CSV if needed
+5. action anything marked `positive`, `out_of_office`, or `manual_review`
 
 ## 6. Book Calls
 
@@ -124,7 +135,7 @@ Operator workflow:
 4. Review and approve leads
 5. Generate outreach previews
 6. Send only the approved batch
-7. Track replies and schedule follow-ups
+7. Run reply review and schedule follow-ups
 
 ## Suggested Cron Jobs
 

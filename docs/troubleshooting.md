@@ -25,6 +25,7 @@
 - Check `automation/logs/` for the latest stack trace
 - Leave `SEND_ENABLED=false` during testing so preview generation still works without credentials
 - On older macOS Python builds, `urllib3` may warn about LibreSSL. The scripts can still run, but upgrading the local Python runtime is cleaner long term.
+- If the internal reply review section is empty, check whether `automation/output/reply_review.csv` exists.
 
 ## Docker build fails
 

@@ -7,6 +7,7 @@ RelayOps is a cold-start B2B service site for AI automation and workflow impleme
 - a protected internal dashboard with CSV export
 - a reusable prospecting workflow with deduplication, scoring, tags, and notes
 - a dry-run-first outreach pipeline for email and optional SMS
+- a reply review workflow for turning inbox activity into an operator queue
 
 ## Positioning
 
@@ -98,6 +99,8 @@ The storage layer lives in [src/lib/waitlist-repository.ts](/Users/alan/ai思想
 
 - Internal dashboard: `/internal`
 - CSV export: `/api/internal/waitlist/export`
+- Prospect export: `/api/internal/prospects/export`
+- Reply review export: `/api/internal/replies/export`
 - Access control: HTTP Basic Auth via `ADMIN_USERNAME` and `ADMIN_PASSWORD`
 
 ## Prospecting Workflow
@@ -161,6 +164,20 @@ SEND_ENABLED=true
 
 Reports are written to `automation/output/send_report_<campaign>.csv`.
 
+## Reply Review Workflow
+
+Generate an operator reply queue from inbox reply CSV data:
+
+```bash
+./.venv/bin/python automation/reply_tracker.py \
+  --replies-file automation/sample_replies.csv \
+  --send-report automation/output/send_report_prospecting-initial.csv \
+  --output automation/output/reply_review.csv \
+  --followup-output automation/output/reply_followup_queue.csv
+```
+
+The protected internal dashboard will surface the resulting reply review file.
+
 ## Verification Commands
 
 ```bash
@@ -169,6 +186,7 @@ npm run typecheck
 npm run build
 ./.venv/bin/python automation/leads_collector.py --source-file automation/sample_public_urls.csv --output automation/output/prospects.csv --min-score 40
 ./.venv/bin/python automation/outreach_sender.py --leads-file automation/output/prospects.csv --template-file sales_scripts/ai-automation-email-short.md --channel email --stage initial --campaign-id prospecting-initial
+./.venv/bin/python automation/reply_tracker.py --replies-file automation/sample_replies.csv --send-report automation/output/send_report_prospecting-initial.csv
 ```
 
 ## Railway Deployment
