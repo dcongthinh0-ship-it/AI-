@@ -22,7 +22,7 @@ RUN addgroup -S nodejs && adduser -S nextjs -G nodejs
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
-COPY --from=builder /app/data ./data
+RUN mkdir -p /app/data
 
 RUN chown -R nextjs:nodejs /app
 USER nextjs
